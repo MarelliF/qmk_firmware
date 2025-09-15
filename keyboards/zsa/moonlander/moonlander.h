@@ -19,6 +19,7 @@
 #pragma once
 
 #include "quantum.h"
+#include "modules/zsa/defaults/defaults.h"
 
 extern bool mcp23018_leds[];
 
