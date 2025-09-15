@@ -31,6 +31,30 @@ qmk setup zsa/qmk_firmware -b firmware24
 
 Note the current branch of ZSA's QMK fork and replace the above command with that if this is out of date. You can also compile against different firmware revisions by specifying a different branch. 
 
+### Building fm-control
+
+Set up an environment for qmk after cloning this repo:
+
+```sh
+mamba create -n qmk python=3
+mamba activate qmk
+pip install qmk
+wget https://github.com/qmk/qmk_toolchains/releases/download/v15.2.0-1/qmk_toolchains-gcc15.2.0-host_linuxX64.tar.zst --output-document qmk_toolchains.tar.zst
+tar -I zstd -xf qmk_toolchains.tar.zst
+export PATH="$PWD/qmk_toolchains_linuxX64/bin:$PATH"
+qmk setup -H qmk_firmware
+qmk compile -kb zsa/moonlander -mk fm-control
+```
+
+### Flashing fm-control
+
+```sh
+wget https://oryx.nyc3.cdn.digitaloceanspaces.com/keymapp/keymapp-latest.tar.gz
+tar -xzf keymapp-latest.tar.gz
+sudo -sE ./keymapp
+```
+
+
 ## Maintainers
 QMK is developed and maintained by Jack Humbert of OLKB with contributions from the community, and of course, [Hasu](https://github.com/tmk). The OLKB product firmwares are maintained by [Jack Humbert](https://github.com/jackhumbert), the Ergodox EZ by [ZSA Technology Labs](https://github.com/zsa), the Clueboard by [Zach White](https://github.com/skullydazed), and the Atreus by [Phil Hagelberg](https://github.com/technomancy).
 
