@@ -170,36 +170,43 @@ layer_state_t layer_state_set_kb(layer_state_t state) {
     bool LED_3 = false;
     bool LED_4 = false;
     bool LED_5 = false;
-#    if !defined(CAPS_LOCK_STATUS)
     bool LED_6 = false;
-#    endif
 
     uint8_t layer = get_highest_layer(state);
     switch (layer) {
         case 1:
             LED_1 = true;
+            LED_3 = true;
             LED_4 = true;
+            LED_6 = true;
             break;
         case 2:
+            LED_1 = true;
             LED_2 = true;
+            LED_4 = true;
             LED_5 = true;
             break;
         case 3:
             LED_3 = true;
-#    if !defined(CAPS_LOCK_STATUS)
             LED_6 = true;
-#    endif
             break;
         case 4:
+            LED_1 = true;
+            LED_2 = true;
+            LED_3 = true;
             LED_4 = true;
+            LED_5 = true;
+            LED_6 = true;
             break;
         case 5:
-            LED_5 = true;
-            break;
         case 6:
-#    if !defined(CAPS_LOCK_STATUS)
-            LED_6 = true;
-#    endif
+            LED_1 = true;
+            LED_4 = true;
+            break;
+        case 7:
+        case 8:
+            LED_2 = true;
+            LED_5 = true;
             break;
         default:
             break;
@@ -210,9 +217,7 @@ layer_state_t layer_state_set_kb(layer_state_t state) {
     STATUS_LED_3(LED_3);
     STATUS_LED_4(LED_4);
     STATUS_LED_5(LED_5);
-#    if !defined(CAPS_LOCK_STATUS)
     STATUS_LED_6(LED_6);
-#    endif
 #endif
 
     return state;
